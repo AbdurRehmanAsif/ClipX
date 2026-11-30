@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+yt-dlp>=2024.10.0
+faster-whisper>=1.0
+numpy>=1.26
+pydantic>=2
+python-multipart>=0.0.9
+# dev
+pytest
+httpx

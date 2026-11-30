@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipX – turn long videos into viral clips</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Clip<span>X</span></h1><p>Paste a YouTube or Twitch link. Get captioned, share-ready short clips.</p></header>
+<main>
+  <section class="card" id="intake">
+    <form id="urlForm">
+      <input id="url" type="url" required placeholder="https://www.youtube.com/watch?v=…  or  https://www.twitch.tv/videos/…">
+      <button type="submit">Find clips</button>
+    </form>
+    <div class="or">or <label class="link">upload a video<input id="file" type="file" accept="video/*" hidden></label></div>
+    <p class="err" id="intakeErr" role="alert"></p>
+  </section>
+  <section id="projects"></section>
+</main>
+<template id="clipTpl">
+  <article class="clip card">
+    <div class="vid"><video controls preload="metadata" playsinline></video><span class="score"></span></div>
+    <div class="body">
+      <h3 class="title"></h3>
+      <p class="reason muted"></p>
+      <div class="trim">
+        <label>Start <input class="start" type="number" step="0.1" min="0"></label>
+        <label>End <input class="end" type="number" step="0.1" min="0"></label>
+        <button type="button" class="ghost preview">▶ Preview</button>
+      </div>
+      <div class="opts">
+        <label>Captions <select class="style"></select></label>
+        <label>Format <select class="aspect"></select></label>
+        <label>Framing <select class="framing"><option value="fill">Fill (crop)</option><option value="fit">Fit (blur bars)</option></select></label>
+        <label class="chk"><input class="caps" type="checkbox" checked> Burn captions</label>
+      </div>
+      <button type="button" class="render">Render clip</button>
+      <div class="renders"></div>
+    </div>
+  </article>
+</template>
+<script src="app.js"></script>
+</body>
+</html>
